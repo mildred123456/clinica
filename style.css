@@ -1,0 +1,220 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background: linear-gradient(135deg, #fef6f9, #fdfdfd, #f2f6ff);
+  padding: 40px;
+  min-height: 100vh;
+  color: #3a2d2d;
+}
+
+/* Contenedor principal tipo tarjeta elegante */
+.contenedor {
+  background-color: #ffffff;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 12px 40px rgba(200, 160, 200, 0.25);
+  max-width: 1100px;
+  margin: 0 auto;
+  border: 1px solid #f1d9e5;
+}
+
+/* Tabs estilo botones de lujo */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.tab {
+  padding: 14px 30px;
+  border: none;
+  background: #f9e2ec;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  color: #4e3d44;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.tab:hover {
+  background-color: #e6c9da;
+  transform: translateY(-2px);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #f79ac0, #e68ac6);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(240, 140, 180, 0.4);
+}
+
+.seccion {
+  display: block;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.seccion.hidden {
+  display: none;
+}
+
+h2 {
+  margin-bottom: 25px;
+  color: #7a4569;
+  font-weight: 700;
+  font-size: 26px;
+  text-align: center;
+  font-family: 'Dancing Script', cursive;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+input,
+select {
+  padding: 14px;
+  border: 1px solid #e5c5d7;
+  border-radius: 12px;
+  font-size: 14px;
+  background-color: #fff;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+select:focus {
+  border: 1px solid #d98ac6;
+  outline: none;
+  box-shadow: 0 0 6px rgba(217, 138, 198, 0.4);
+}
+
+button {
+  padding: 14px 28px;
+  border: none;
+  border-radius: 40px;
+  background: linear-gradient(135deg, #e68ac6, #f79ac0);
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #f567a4, #d96eb5);
+  box-shadow: 0 6px 14px rgba(240, 140, 180, 0.3);
+  transform: scale(1.03);
+}
+
+.lista {
+  display: grid;
+  gap: 15px;
+}
+
+.item {
+  background-color: #fffdfd;
+  padding: 20px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 6px solid #f79ac0;
+  box-shadow: 0 4px 12px rgba(180, 140, 180, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.item:hover {
+  transform: translateY(-3px);
+}
+
+.item-info {
+  flex: 1;
+  color: #493a43;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.item-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-editar {
+  background-color: #ffce85;
+}
+
+.btn-eliminar {
+  background-color: #f77b7b;
+}
+
+.btn-estado {
+  background-color: #92b8f9;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(180, 140, 180, 0.2);
+}
+
+.modal-contenido {
+  background-color: #ffffff;
+  padding: 30px;
+  border-radius: 24px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 350px;
+  box-shadow: 0 10px 30px rgba(200, 150, 200, 0.3);
+  animation: fadeInUp 0.4s ease;
+}
+
+.cerrar-modal {
+  float: right;
+  cursor: pointer;
+  font-size: 28px;
+  color: #e68ac6;
+}
+
+#formulario-edicion {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+/* Estados */
+.estado-pendiente {
+  border-left-color: #ffce85;
+}
+.estado-completada {
+  border-left-color: #85e0b2;
+}
+.estado-cancelada {
+  border-left-color: #f77b7b;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translate(-50%, -60%); }
+  to { opacity: 1; transform: translate(-50%, -50%); }
+}
